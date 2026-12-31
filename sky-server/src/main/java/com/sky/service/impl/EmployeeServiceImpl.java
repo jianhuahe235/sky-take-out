@@ -112,4 +112,28 @@ public class EmployeeServiceImpl implements EmployeeService {
         return new PageResult(total,records);
     }
 
+    /**
+     * 启用禁用员工账号
+     * @param status
+     * @param id
+     */
+    @Override
+    public void startorstop(Integer status, Long id) {
+
+        //update employee set status =? where id = ?
+        //修改员工表的账号字段
+
+        //如果是要增加泛用性的话,就传进去一个实体类
+
+        Employee employee = Employee.builder()
+                .status(status)
+                .id(id)
+                .build();
+//        builder返回builder方法,build返回具体对象
+
+        employeeMapper.update(employee);
+
+
+    }
+
 }

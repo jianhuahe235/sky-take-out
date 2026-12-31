@@ -94,10 +94,29 @@ public class EmployeeController {
 
         log.info("员工的分页查询");
         PageResult pageResult =employeeService.queryPage(employeePageQueryDTO);
-
-
-
         return Result.success(pageResult);
+    }
+
+    /**
+     * 启用禁用员工账号
+     * @param id
+     * @param status
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("启用禁用员工账号")
+     public Result startorstop(Long id,@PathVariable Integer status){
+        //一个是路径参数,一个是地址栏传的id
+        //路径参数是在路径上的,地址栏参数是直接接收的
+
+        employeeService.startorstop(status,id);
+
+        //非查询类不需要泛型
+        log.info("启用,禁用员工{},{}",status,id);
+
+        return Result.success();
+
+
     }
 
 }

@@ -24,4 +24,10 @@ public interface EmployeeMapper {
 
 //    page实际上是一个list的集合
     Page<Employee> pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+
+    /**
+     * 根据主键动态的修改属性
+     * @param employee
+     */
+    void update(Employee employee);
 }
