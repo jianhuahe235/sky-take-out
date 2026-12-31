@@ -26,4 +26,8 @@ public interface EmployeeService {
 
 
     void startorstop(Integer status, Long id);
+
+    Employee queryById(Long id);
+
+    void modify(EmployeeDTO employeeDTO);
 }

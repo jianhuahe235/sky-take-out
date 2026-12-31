@@ -136,4 +136,24 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     }
 
+    @Override
+    public Employee queryById(Long id) {
+
+
+        return employeeMapper.queryById(id);
+    }
+
+    @Override
+    public void modify(EmployeeDTO employeeDTO) {
+        Employee employee=new Employee();
+
+        BeanUtils.copyProperties(employeeDTO,employee);
+        //修改时间会随时改变,所以要新增一个
+        employee.setUpdateTime(LocalDateTime.now());
+        employee.setUpdateUser(BaseContext.getCurrentId());
+        //这里不用设置，状态和密码,创建人和创建时间，因为我们是更新数据，所以如果为null则还是原来的数据不变
+
+        employeeMapper.modify(employee);
+    }
+
 }

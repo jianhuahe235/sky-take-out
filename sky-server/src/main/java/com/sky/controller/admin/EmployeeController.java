@@ -108,15 +108,40 @@ public class EmployeeController {
      public Result startorstop(Long id,@PathVariable Integer status){
         //一个是路径参数,一个是地址栏传的id
         //路径参数是在路径上的,地址栏参数是直接接收的
-
         employeeService.startorstop(status,id);
-
         //非查询类不需要泛型
         log.info("启用,禁用员工{},{}",status,id);
+        return Result.success();
+    }
 
+    /**
+     * 根据员工查询信息
+     * @param id
+     * @return
+     */
+    @ApiOperation("根据员工查询信息")
+    @GetMapping("/{id}")
+    public Result<Employee> queryById(@PathVariable Long id){
+
+        Employee employee=  employeeService.queryById(id);
+        return Result.success(employee);
+    }
+
+    /**
+     * 修改员工信息
+     * @param employeeDTO
+     * @return
+     */
+    @PutMapping
+    @ApiOperation("修改员工信息")
+    public Result modify(@RequestBody EmployeeDTO employeeDTO){
+        log.info("修改员工信息");
+       employeeService.modify(employeeDTO);
         return Result.success();
 
-
     }
+
+
+
 
 }
